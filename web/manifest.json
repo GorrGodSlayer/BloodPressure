@@ -1,11 +1,11 @@
 {
-    "name": "pression_tracker",
-    "short_name": "pression_tracker",
+    "name": "Pression Tracker",
+    "short_name": "Pression",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "Tracks blood pressure readings taken from photos of a monitor.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
