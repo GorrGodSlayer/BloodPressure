@@ -30,7 +30,8 @@ List<int?> read(img.Image image) {
         final v = mask[i] == 1 ? 0 : 255;
         out.setPixelRgb(i % w, i ~/ w, v, v, v);
       }
-      final path = '${Platform.environment['PROBE_OUT'] ?? '.'}/mask_${n++}_$name.png';
+      final dir = Platform.environment['PROBE_OUT'] ?? '.';
+      final path = '$dir/mask_${n++}_$name.png';
       File(path).writeAsBytesSync(img.encodePng(out));
       print('wrote $path');
     }
@@ -53,9 +54,18 @@ void main(List<String> args) {
   for (final wdt in [300, 420, 1600, 3000]) {
     cases['real width $wdt'] = (() => img.copyResize(p(), width: wdt), real);
   }
-  cases['real bright 0.5'] = (() => img.adjustColor(p(), brightness: 0.5), real);
-  cases['real bright 1.4'] = (() => img.adjustColor(p(), brightness: 1.4), real);
-  cases['real contrast 0.6'] = (() => img.adjustColor(p(), contrast: 0.6), real);
+  cases['real bright 0.5'] = (
+    () => img.adjustColor(p(), brightness: 0.5),
+    real,
+  );
+  cases['real bright 1.4'] = (
+    () => img.adjustColor(p(), brightness: 1.4),
+    real,
+  );
+  cases['real contrast 0.6'] = (
+    () => img.adjustColor(p(), contrast: 0.6),
+    real,
+  );
   cases['real blur 2'] = (() => img.gaussianBlur(p(), radius: 2), real);
   cases['real blur 4'] = (() => img.gaussianBlur(p(), radius: 4), real);
   cases['real noise 20'] = (() => noisy(p(), 20), real);
@@ -94,8 +104,6 @@ void main(List<String> args) {
     ['100', '60', '100'],
     ['177', '111', '71'],
   ];
-  final darkBg = img.ColorRgb8(20, 30, 60);
-  final lightInk = img.ColorRgb8(230, 240, 255);
   for (final rows in synth) {
     final exp = rows.map(int.parse).toList();
     final name = rows.join('/');
@@ -106,11 +114,11 @@ void main(List<String> args) {
     cases['synth $name narrow'] = (() => display(rows, widthRatio: 0.38), exp);
     cases['synth $name clutter'] = (() => display(rows, clutter: true), exp);
     cases['synth $name inverted'] = (
-      () => display(rows, bg: darkBg, ink: lightInk),
+      () => display(rows, bg: darkBackground, ink: lightInk),
       exp,
     );
     cases['synth $name inverted clutter'] = (
-      () => display(rows, bg: darkBg, ink: lightInk, clutter: true),
+      () => display(rows, bg: darkBackground, ink: lightInk, clutter: true),
       exp,
     );
     cases['synth $name lowcontrast'] = (
@@ -145,7 +153,7 @@ void main(List<String> args) {
       exp,
     );
     cases['synth $name far away inverted'] = (
-      () => farAway(display(rows, bg: darkBg, ink: lightInk)),
+      () => farAway(display(rows, bg: darkBackground, ink: lightInk)),
       exp,
     );
     cases['synth $name shadow'] = (

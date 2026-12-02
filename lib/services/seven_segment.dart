@@ -34,6 +34,9 @@ class SevenSegmentReader {
   /// e=bottom-left, f=top-left, g=middle.
   static const _a = 1, _b = 2, _c = 4, _d = 8, _e = 16, _f = 32, _g = 64;
 
+  /// Marker for a bare vertical bar, outside the seven segment bits.
+  static const _one = 1 << 7;
+
   static const _digits = <int, String>{
     _a | _b | _c | _d | _e | _f: '0',
     _b | _c: '1',
@@ -153,9 +156,13 @@ class SevenSegmentReader {
       final dark = _hysteresis(
         w,
         h,
-        (i) => closing[i] > 0 && gray[i] < closing[i] * ratio &&
+        (i) =>
+            closing[i] > 0 &&
+            gray[i] < closing[i] * ratio &&
             closing[i] - gray[i] > floor,
-        (i) => closing[i] > 0 && gray[i] < closing[i] * (ratio + 0.08) &&
+        (i) =>
+            closing[i] > 0 &&
+            gray[i] < closing[i] * (ratio + 0.08) &&
             closing[i] - gray[i] > floor * 0.7,
         minPixels,
       );
@@ -169,7 +176,8 @@ class SevenSegmentReader {
         w,
         h,
         (i) => gray[i] * ratio > opening[i] && gray[i] - opening[i] > floor,
-        (i) => gray[i] * (ratio + 0.08) > opening[i] &&
+        (i) =>
+            gray[i] * (ratio + 0.08) > opening[i] &&
             gray[i] - opening[i] > floor * 0.7,
         minPixels,
       );
@@ -463,8 +471,6 @@ class SevenSegmentReader {
     return close.length == 1 ? close.first : null;
   }
 
-  static const _one = 1 << 7;
-
   static String _segmentNames(int bits) {
     if (bits == _one) return '1';
     if (bits < 0) return '-';
@@ -475,13 +481,6 @@ class SevenSegmentReader {
     ].join();
   }
 
-  /// Lit segments of a blob as a bit set, [_one] for a bare "1" shape, or
-  /// -1 for a shape that cannot be a digit.
-  ///
-  /// A horizontal segment is a long run of pixels through the centre
-  /// column; a vertical one is a long run through the quarter-height row of
-  /// the top or bottom half, on the left or right side. Measuring through
-  /// those points ignores specks and shadow fragments stuck to the digit.
   /// Stroke thickness of a blob: most rows cut across a vertical stroke, so
   /// the median of each row's longest run is the thickness. 0 when empty.
   static int _thickness(_Blob b, Uint8List mask, int w) {
@@ -505,6 +504,13 @@ class SevenSegmentReader {
     return runs[runs.length ~/ 2];
   }
 
+  /// Lit segments of a blob as a bit set, [_one] for a bare "1" shape, or
+  /// -1 for a shape that cannot be a digit.
+  ///
+  /// A horizontal segment is a long run of pixels through the centre
+  /// column; a vertical one is a long run through the quarter-height row of
+  /// the top or bottom half, on the left or right side. Measuring through
+  /// those points ignores specks and shadow fragments stuck to the digit.
   static int _segments(_Blob b, Uint8List mask, int w) {
     final bw = b.width, bh = b.height;
     final t = _thickness(b, mask, w);
