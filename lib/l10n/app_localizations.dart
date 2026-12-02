@@ -518,12 +518,6 @@ abstract class AppLocalizations {
   /// **'Unlock'**
   String get unlock;
 
-  /// No description provided for @switchProfile.
-  ///
-  /// In en, this message translates to:
-  /// **'Switch profile'**
-  String get switchProfile;
-
   /// No description provided for @deleteProfile.
   ///
   /// In en, this message translates to:

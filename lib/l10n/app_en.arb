@@ -87,7 +87,6 @@
   },
   "wrongPin": "Wrong PIN",
   "unlock": "Unlock",
-  "switchProfile": "Switch profile",
   "deleteProfile": "Delete profile",
   "deleteProfileTitle": "Delete {name}?",
   "@deleteProfileTitle": {

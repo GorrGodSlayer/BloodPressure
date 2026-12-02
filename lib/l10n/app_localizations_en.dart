@@ -239,9 +239,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get unlock => 'Unlock';
 
   @override
-  String get switchProfile => 'Switch profile';
-
-  @override
   String get deleteProfile => 'Delete profile';
 
   @override

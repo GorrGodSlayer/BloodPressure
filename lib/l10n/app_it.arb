@@ -75,7 +75,6 @@
   "enterPin": "Inserisci il PIN di {name}",
   "wrongPin": "PIN errato",
   "unlock": "Sblocca",
-  "switchProfile": "Cambia profilo",
   "deleteProfile": "Elimina profilo",
   "deleteProfileTitle": "Eliminare {name}?",
   "deleteProfileBody": "Il profilo e tutte le sue misurazioni e foto verranno eliminati definitivamente.",

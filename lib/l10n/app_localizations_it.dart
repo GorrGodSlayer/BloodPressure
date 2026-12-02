@@ -244,9 +244,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get unlock => 'Sblocca';
 
   @override
-  String get switchProfile => 'Cambia profilo';
-
-  @override
   String get deleteProfile => 'Elimina profilo';
 
   @override
